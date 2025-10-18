@@ -1,0 +1,118 @@
+@use "./variables" as *;
+
+footer {
+  background-color: $DarkBlue;
+  padding: 50px 0;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
+      .icons {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+
+        img {
+          transition: 0.3s;
+          cursor: pointer;
+
+          &:hover {
+            opacity: 0.6;
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+
+    .links-1,
+    .links-2 {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      a {
+        color: $White;
+        font-family: $publicSans-font;
+        font-size: $TextSize;
+        text-decoration: none;
+        transition: 0.3s;
+
+        &:hover {
+          color: $LimeGreen;
+        }
+      }
+    }
+
+    .right {
+      text-align: right;
+
+      p {
+        margin-top: 30px;
+        color: $GrayishBlue;
+      }
+    }
+  }
+
+  /* =============================
+     📱 Responsive Design
+  ============================= */
+  @media (max-width: 992px) {
+    .container {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+
+      .left {
+        align-items: center;
+      }
+
+      .links-1,
+      .links-2 {
+        align-items: center;
+      }
+
+      .right {
+        text-align: center;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+
+      .left {
+        order: 1;
+      }
+
+      .links-1 {
+        order: 2;
+      }
+
+      .links-2 {
+        order: 3;
+      }
+
+      .right {
+        order: 4;
+
+        p {
+          margin-top: 15px;
+        }
+      }
+    }
+  }
+}

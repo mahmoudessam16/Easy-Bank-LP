@@ -1,0 +1,112 @@
+@use "./variables" as *;
+@use "./hero";
+@use "./features";
+@use "./articles";
+@use "./footer";
+
+// global styles
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.req-button {
+  background-image: linear-gradient(to right, $LimeGreen, $BrightCyan);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  color: $White;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+  &:hover {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.App {
+  font-family: $publicSans-font;
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    nav {
+      ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        li {
+          padding: 25px 0;
+          color: $GrayishBlue;
+          transition: 0.3s;
+          border-bottom: 4px solid transparent;
+          &:hover {
+            color: $DarkBlue;
+            cursor: pointer;
+            border-image: $gradient 1;
+          }
+        }
+      }
+    }
+    .mobile {
+      display: none;
+      img {
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .App {
+    header {
+      padding: 25px 0;
+      button {
+        display: none;
+      }
+      nav {
+        display: none;
+        &.mobile-active {
+          display: block;
+          position: absolute;
+          top: 80px;
+          left: 50%;
+          transform: translateX(-50%);
+          padding: 20px 0;
+          border-radius: 10px;
+          width: 90%;
+          background-color: $White;
+          box-shadow: 0px 10px 10px 2px rgba(0, 0, 0, 0.1);
+          z-index: 999;
+          ul {
+            flex-direction: column;
+            text-align: center;
+            li {
+              padding: 0;
+              color: $DarkBlue;
+              border-bottom: none;
+              &:hover {
+                color: $LimeGreen;
+                transform: translateY(2px);
+                box-shadow: 2px 0px 0px 0px $LimeGreen,
+                  -2px 0px 0px 0px $LimeGreen;
+                background-color: $VeryLightGray;
+              }
+            }
+          }
+        }
+      }
+      .mobile {
+        display: block;
+      }
+    }
+  }
+}

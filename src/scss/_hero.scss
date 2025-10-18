@@ -1,0 +1,109 @@
+@use "./variables" as *;
+
+.hero {
+  width: 100%;
+  margin: 0 0 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: url("images/bg-intro-mobile.svg") no-repeat top -50px center;
+  background-size: contain;
+  background-color: $VeryLightGray;
+  overflow: hidden;
+
+  .hero-mockups {
+    width: 99%;
+    margin: 0 1%;
+    position: relative;
+    top: -140px;
+  }
+
+  .hero-content {
+    padding: 5%;
+    margin: -40% 0 0;
+    text-align: center;
+
+    h1 {
+      margin: 0 0 5%;
+      font-size: 2rem;
+      color: $DarkBlue;
+      text-align: center;
+      font-weight: 300;
+    }
+
+    p {
+      margin: 0 0 10%;
+      color: $GrayishBlue;
+      font-size: 0.8rem;
+      line-height: 1.25rem;
+    }
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .hero {
+    flex-flow: row-reverse nowrap;
+    background: url("images/bg-intro-desktop.svg") no-repeat right -30vw top -25vh;
+    background-size: 90%;
+    margin: 0 0 5%;
+
+    .hero-mockups {
+      position: relative;
+      top: -5vh;
+      right: -5%;
+      transform: scale(1.15);
+    }
+
+    .hero-content {
+      margin-top: 0;
+      margin-left: 5%;
+      text-align: left;
+
+      h1 {
+        font-size: 2.7rem;
+        color: $DarkBlue;
+        margin-bottom: 1rem;
+        text-align: left;
+      }
+
+      p {
+        width: 80%;
+        font-size: 1rem;
+        font-weight: normal;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .hero {
+    background: url("images/bg-intro-desktop.svg") no-repeat right -20vw top -15vh;
+    background-size: 100%;
+    background-color: $VeryLightGray;
+    flex-direction: column;
+    align-items: center;
+
+    .hero-mockups {
+      width: 80%;
+      top: -80px;
+      z-index: 1;
+    }
+
+    .hero-content {
+      margin-top: -10%;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      p {
+        width: 90%;
+        margin: 0 auto 2rem;
+      }
+    }
+  }
+}
